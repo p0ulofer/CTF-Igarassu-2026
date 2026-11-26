@@ -1,0 +1,3 @@
+Hash MD5 encontrado no banco de dados vazado:
+
+e7d80ffeefa212b7c5c55700e4f7193e

@@ -1,0 +1,6 @@
+Hash encontrado no banco de dados vazado:
+
+5c4ad9043ece5e9072fbdec291978b96ade2ecbec66ca0763cc3846f6b4cf9be
+
+Use a wordlist anexa para descobrir a senha original.
+A flag e CTFIGA{senha}.

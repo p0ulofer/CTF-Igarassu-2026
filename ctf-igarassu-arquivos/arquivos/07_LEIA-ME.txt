@@ -1,0 +1,9 @@
+Desafio 7 — Invasão no Servidor
+
+Este arquivo (07_auth.log) NÃO é mais anexo do desafio.
+Permanece aqui apenas como cópia de origem/backup.
+
+No CTFd, o desafio 7 aponta para a sala 3D em /servidor.
+O log é servido pelo plugin CTFd/plugins/servidor_game/files/07_auth.log.
+Para obtê-lo, arraste o USB até a porta do servidor, a outra ponta até o
+notebook e clique em “Baixar logs” na tela do notebook.

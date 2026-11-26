@@ -1,0 +1,3 @@
+Hash encontrado no banco de dados vazado:
+
+23cfae6d8dea0058c8c9ffacd8b6c628edd29decd7e0f177b8f24a904d90a482

@@ -1,0 +1,9 @@
+Desafio 8 — Intranet Esquecida
+
+Este arquivo (08_pagina_intranet.html) NÃO é mais anexo do desafio.
+Permanece aqui apenas como cópia de origem/backup.
+
+No CTFd, o desafio 8 aponta para a sala 3D em /intranet.
+O HTML é servido pelo plugin CTFd/plugins/intranet_game/files/08_pagina_intranet.html
+e pode ser baixado pelo menu Arquivo → Baixar código fonte no navegador da tela
+do PC. O papel sobre a mesa apenas dá a dica; ele não baixa nada.

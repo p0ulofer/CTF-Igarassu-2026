@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('cofre_game.static', filename='game.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="cofre-game" class="cofre-game">
+  <div id="scene-host" class="cofre-scene"></div>
+
+  <div class="cofre-hud cofre-hud-top">
+    <div class="cofre-title">
+      <span class="cofre-badge">SALA 09</span>
+      <div>
+        <strong>Cofre Trancado</strong>
+        <small>Encontre as 5 pistas espalhadas pela sala</small>
+      </div>
+    </div>
+    <div class="cofre-progress">
+      <span id="cofre-progress-text">0 / 5 pistas</span>
+      <div class="cofre-progress-bar"><i id="cofre-progress-fill"></i></div>
+    </div>
+  </div>
+
+  <aside class="cofre-hud cofre-notes" id="cofre-notes">
+    <h3>Pistas encontradas</h3>
+    <ul id="cofre-note-list"></ul>
+    <button type="button" id="cofre-reset" class="cofre-btn cofre-btn-ghost">Reiniciar pistas</button>
+  </aside>
+
+  <div class="cofre-hint" id="cofre-hint" hidden>
+    <h3>Pista completa</h3>
+    <p>
+      O dono do cofre adora animais &mdash; mas n&atilde;o diz qual &eacute; o favorito.
+      Voc&ecirc; precisa descobrir esse nome.
+      O ano que ele nunca esquece &eacute; <strong>2026</strong>.
+      Entre o animal e o ano, use o s&iacute;mbolo <strong>#</strong>.
+    </p>
+  </div>
+
+  <div class="cofre-help" id="cofre-help">
+    Arraste para girar &middot; Role para aproximar &middot; Clique nas pistas e no cofre
+  </div>
+
+  <div class="cofre-toast" id="cofre-toast" role="status" aria-live="polite"></div>
+
+  <div class="cofre-loading" id="cofre-loading">
+    <span class="cofre-spinner"></span>
+    Montando a sala...
+  </div>
+
+  <a id="cofre-download" class="cofre-hidden" href="{{ url_for('cofre_game.download') }}" download="09_cofre.zip">baixar</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('cofre_game.static', filename='three.min.js') }}"></script>
+  <script src="{{ url_for('cofre_game.static', filename='game.js') }}"></script>
+{% endblock %}

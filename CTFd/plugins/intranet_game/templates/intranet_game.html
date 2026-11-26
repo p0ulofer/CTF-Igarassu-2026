@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('intranet_game.static', filename='game.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="intranet-game" class="intranet-game">
+  <div id="scene-host" class="intranet-scene"></div>
+
+  <div class="intranet-hud intranet-hud-top">
+    <div class="intranet-title">
+      <span class="intranet-badge">SALA 08</span>
+      <div>
+        <strong>Intranet Esquecida</strong>
+        <small>Um PC abandonado em uma sala escura</small>
+      </div>
+    </div>
+    <a class="intranet-back" href="/challenges">Voltar aos desafios</a>
+  </div>
+
+  <div class="intranet-help" id="intranet-help">
+    WASD / setas para andar &middot; Arraste para olhar &middot; Aproxime-se do PC e clique com o mouse
+  </div>
+
+  <div class="intranet-toast" id="intranet-toast" role="status" aria-live="polite"></div>
+
+  <div class="intranet-loading" id="intranet-loading">
+    <span class="intranet-spinner"></span>
+    Ligando o computador...
+  </div>
+
+  <a id="intranet-download" class="intranet-hidden" href="{{ url_for('intranet_game.download') }}" download="08_pagina_intranet.html">baixar</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('intranet_game.static', filename='three.min.js') }}"></script>
+  <script src="{{ url_for('intranet_game.static', filename='game.js') }}"></script>
+{% endblock %}

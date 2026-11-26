@@ -1,0 +1,332 @@
+.cofre-game {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 132px);
+  min-height: 480px;
+  overflow: hidden;
+  background: #f4f4f4;
+  color: #1f2328;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.cofre-scene,
+.cofre-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cofre-scene canvas {
+  cursor: grab;
+}
+
+.cofre-scene canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.cofre-scene canvas.is-hovering {
+  cursor: pointer;
+}
+
+.cofre-hud {
+  position: absolute;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(20, 25, 35, 0.12);
+  backdrop-filter: blur(8px);
+}
+
+.cofre-hud-top {
+  top: 18px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 16px;
+}
+
+.cofre-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cofre-title strong {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.15;
+}
+
+.cofre-title small {
+  display: block;
+  color: #5b6470;
+  font-size: 0.78rem;
+}
+
+.cofre-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 9px;
+  border-radius: 8px;
+  background: #1f2328;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.cofre-progress {
+  width: min(260px, 38vw);
+  text-align: right;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #39414c;
+}
+
+.cofre-progress-bar {
+  height: 8px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e4e7eb;
+}
+
+.cofre-progress-bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f0b429, #e07a1f);
+  transition: width 260ms ease;
+}
+
+.cofre-notes {
+  top: 106px;
+  right: 18px;
+  width: min(300px, calc(100vw - 36px));
+  padding: 14px 16px 12px;
+  font-size: 0.82rem;
+}
+
+.cofre-notes h3,
+.cofre-hint h3 {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #5b6470;
+}
+
+.cofre-notes ul {
+  max-height: 40vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.cofre-notes li {
+  padding: 7px 0;
+  border-top: 1px dashed #dfe3e8;
+  line-height: 1.35;
+}
+
+.cofre-notes li:first-child {
+  border-top: 0;
+}
+
+.cofre-notes li.is-locked {
+  color: #9aa2ad;
+  font-style: italic;
+}
+
+.cofre-notes li strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #1f2328;
+  font-size: 0.74rem;
+}
+
+.cofre-btn {
+  margin-top: 10px;
+  padding: 7px 11px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cofre-btn-ghost {
+  width: 100%;
+  background: #f1f3f5;
+  color: #4b5561;
+}
+
+.cofre-btn-ghost:hover {
+  background: #e5e8ec;
+}
+
+.cofre-hint {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  bottom: 64px;
+  width: min(560px, calc(100vw - 36px));
+  padding: 14px 18px;
+  transform: translateX(-50%);
+  border: 1px solid #e8c76a;
+  border-radius: 14px;
+  background: #fffaf0;
+  box-shadow: 0 16px 40px rgba(120, 80, 0, 0.18);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cofre-hint p {
+  margin: 0;
+}
+
+.cofre-help {
+  position: absolute;
+  z-index: 5;
+  bottom: 14px;
+  left: 50%;
+  padding: 7px 12px;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: rgba(31, 35, 40, 0.78);
+  color: #fff;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.cofre-toast {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  left: 50%;
+  max-width: min(440px, calc(100vw - 40px));
+  padding: 12px 16px;
+  transform: translate(-50%, -50%) scale(0.96);
+  border-radius: 12px;
+  background: rgba(31, 35, 40, 0.94);
+  color: #fff;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.cofre-toast.is-visible {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+}
+
+.cofre-toast strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #ffd66b;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cofre-loading {
+  position: absolute;
+  z-index: 9;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #f4f4f4;
+  color: #5b6470;
+  font-size: 0.9rem;
+  transition: opacity 240ms ease;
+}
+
+.cofre-loading.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cofre-spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #d7dbe0;
+  border-top-color: #e07a1f;
+  border-radius: 50%;
+  animation: cofre-spin 0.8s linear infinite;
+}
+
+.cofre-hidden {
+  display: none;
+}
+
+@keyframes cofre-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .cofre-game {
+    height: calc(100vh - 118px);
+  }
+
+  .cofre-hud-top {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .cofre-title small {
+    display: none;
+  }
+
+  .cofre-progress {
+    width: 100%;
+    text-align: left;
+  }
+
+  .cofre-notes {
+    top: 96px;
+    right: 10px;
+    width: min(250px, calc(100vw - 20px));
+    padding: 11px 12px 10px;
+  }
+
+  .cofre-notes ul {
+    max-height: 26vh;
+  }
+
+  .cofre-help {
+    bottom: 8px;
+    max-width: calc(100vw - 20px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .cofre-hint {
+    bottom: 52px;
+  }
+}

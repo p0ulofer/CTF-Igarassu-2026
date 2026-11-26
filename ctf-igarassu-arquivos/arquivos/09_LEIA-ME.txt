@@ -1,0 +1,9 @@
+Desafio 9 — Cofre Trancado
+
+Estes arquivos (09_cofre.zip e 09_wordlist.txt) NÃO são mais anexos do desafio.
+Eles permanecem aqui apenas como cópia de origem/backup.
+
+No CTFd, o desafio 9 agora aponta para a sala 3D em /cofre.
+O ZIP é servido pelo plugin CTFd/plugins/cofre_game/files/09_cofre.zip
+e pode ser baixado clicando no cofre dentro do jogo.
+A wordlist não é mais necessária: as 5 pistas da sala revelam a senha.

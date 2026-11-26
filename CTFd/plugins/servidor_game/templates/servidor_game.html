@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block stylesheets %}
+  {{ super() }}
+  <link rel="stylesheet" href="{{ url_for('servidor_game.static', filename='game.css') }}">
+{% endblock %}
+
+{% block content %}
+<div id="servidor-game" class="servidor-game">
+  <div id="scene-host" class="servidor-scene"></div>
+
+  <div class="servidor-hud servidor-hud-top">
+    <div class="servidor-title">
+      <span class="servidor-badge">SALA 07</span>
+      <div>
+        <strong>Invasão no Servidor</strong>
+        <small>Ligue o USB no servidor e depois no notebook</small>
+      </div>
+    </div>
+    <div class="servidor-status">
+      <div id="status-server"><i></i> Servidor</div>
+      <div id="status-notebook"><i></i> Notebook</div>
+    </div>
+  </div>
+
+  <div class="servidor-help" id="servidor-help">
+    Arraste para girar &middot; Role para aproximar &middot; Pegue o USB com o mouse e leve at&eacute; as portas
+  </div>
+
+  <div class="servidor-toast" id="servidor-toast" role="status" aria-live="polite"></div>
+
+  <div class="servidor-loading" id="servidor-loading">
+    <span class="servidor-spinner"></span>
+    Iniciando a sala...
+  </div>
+
+  <a id="servidor-download" class="servidor-hidden" href="{{ url_for('servidor_game.download') }}" download="07_auth.log">baixar</a>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ url_for('servidor_game.static', filename='three.min.js') }}"></script>
+  <script src="{{ url_for('servidor_game.static', filename='game.js') }}"></script>
+{% endblock %}
